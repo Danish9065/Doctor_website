@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MediPresence Clinic App
 
-## Getting Started
+Vite-ready full-stack doctor/clinic website template.
 
-First, run the development server:
+## Stack
+
+- React + Vite
+- TypeScript
+- Tailwind CSS
+- Express API server
+- Supabase-ready appointment/contact storage
+- Cloudinary-ready image/video upload storage
+- Zod validation
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Website: http://localhost:5173
+- Admin dashboard: http://localhost:5173/admin
+- API health: http://localhost:4000/api/health
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+Copy `.env.example` to `.env` and add real values when available.
 
-To learn more about Next.js, take a look at the following resources:
+```env
+VITE_SITE_URL=http://localhost:5173
+VITE_WHATSAPP_NUMBER=910000000000
+VITE_CLINIC_PHONE=+91-00000-00000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+ADMIN_TOKEN=
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+CLOUDINARY_UPLOAD_FOLDER=doctor-clinic
+```
 
-## Deploy on Vercel
+Without Supabase or Cloudinary values, the app runs in demo mode.
+Set `ADMIN_TOKEN` to protect the admin dashboard before connecting real Supabase data.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Supabase Setup
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run the SQL in:
+
+```txt
+supabase/schema.sql
+```
+
+It creates:
+
+- `appointment_requests`
+- `contact_requests`
+- `media_assets`
+
+The server uses `SUPABASE_SERVICE_ROLE_KEY`, so do not expose it in the browser.
+
+## Cloudinary Setup
+
+Create a Cloudinary account/project and add:
+
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
+- `CLOUDINARY_UPLOAD_FOLDER`
+
+Images and videos upload through:
+
+```txt
+POST /api/media/upload
+```
+
+The Gallery page includes a media upload form for testing approved clinic assets.
+When Cloudinary is configured, media upload requires the `ADMIN_TOKEN` bearer token.
+
+## Build
+
+```bash
+npm run build
+```
+
+## Important Medical Safety
+
+Before launch, replace demo content with client-approved data. Do not publish fake doctors, fake reviews, fake credentials, treatment guarantees, or unsafe medical advice.
